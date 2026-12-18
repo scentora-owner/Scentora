@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCENTORA — Odkryj swój zapach</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;color:#191919;background:#fff}
+header{height:72px;padding:0 6%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #eee}
+.logo{font-size:23px;letter-spacing:5px;font-weight:600}.logo span{color:#aa8b61}
+nav{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:#555}
+.hero{background:#f7f7f5;padding:70px 7%;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:25px}
+.kicker{font-size:11px;letter-spacing:3px;color:#a88b62;text-transform:uppercase}
+h1{font-size:clamp(38px,5vw,62px);font-weight:400;line-height:1.08;margin:18px 0}
+p{color:#777;line-height:1.7}.art{height:260px;display:flex;align-items:center;justify-content:center;gap:22px}
+.bottle{width:85px;height:160px;border:1px solid #d6cec1;border-radius:10px 10px 15px 15px;background:linear-gradient(90deg,#e9e3d8,#fff,#e8e1d6);position:relative;box-shadow:0 15px 25px #0000000c}
+.bottle:before{content:"";position:absolute;top:-23px;left:28px;width:29px;height:23px;background:#d7d0c5;border-radius:4px 4px 0 0}
+.bottle:after{content:"SCENTORA";position:absolute;top:75px;left:0;right:0;text-align:center;font-size:7px;letter-spacing:1.5px;color:#8e795d}
+main{padding:55px 6% 80px}.heading{margin-bottom:25px}h2{font-size:30px;font-weight:400;margin:10px 0}
+.tools{display:flex;gap:10px;margin-bottom:25px;flex-wrap:wrap}input,select{padding:13px;border:1px solid #e8e8e8;background:#fff;font-size:14px}input{flex:1;min-width:190px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 18px}.item{cursor:pointer}.photo{height:220px;background:#f7f6f3;display:flex;align-items:center;justify-content:center;position:relative}.photo .bottle{transform:scale(.8)}
+.brand{font-size:10px;letter-spacing:2px;color:#999;margin-top:15px;text-transform:uppercase}.name{font-size:15px;margin-top:7px}.desc{font-size:12px;color:#888;margin-top:6px}
+footer{padding:30px 6%;background:#f7f7f5;color:#777;font-size:12px;line-height:1.7}
+.modal{display:none;position:fixed;inset:0;background:#0007;align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.box{background:#fff;max-width:620px;width:100%;padding:35px;position:relative}.close{position:absolute;right:15px;top:10px;border:0;background:none;font-size:25px}.sizes{display:flex;gap:8px;margin:20px 0}.sizes button{background:white;border:1px solid #ddd;padding:12px 18px}.sizes button.active{background:#191919;color:white}
+@media(max-width:700px){.hero{grid-template-columns:1fr;padding:48px 6%}.art{height:150px}.grid{grid-template-columns:repeat(2,1fr)}.photo{height:180px}main{padding:40px 5% 60px}}
+</style>
+</head>
+<body>
+<header><div class="logo">SCENT<span>O</span>RA</div><nav>KOLEKCJA　　O MARCE</nav></header>
+<section class="hero"><div><div class="kicker">Świat zapachów</div><h1>Znajdź zapach,<br>który pasuje do Ciebie.</h1><p>Odkrywaj kompozycje znanych domów perfumeryjnych i poznawaj zapachy we własnym tempie.</p></div><div class="art"><div class="bottle"></div><div class="bottle" style="transform:scale(1.13)"></div><div class="bottle"></div></div></section>
+<main><div class="heading"><div class="kicker">SCENTORA SELECTION</div><h2>Nasza kolekcja</h2><p>Poznaj wybrane zapachy.</p></div>
+<div class="tools"><input id="q" placeholder="Szukaj perfum lub marki…"><select id="brand"><option value="">Wszystkie marki</option><option>Dior</option><option>Armani</option><option>Yves Saint Laurent</option><option>Jean Paul Gaultier</option><option>Versace</option><option>Afnan</option><option>Valentino</option></select></div><div class="grid" id="grid"></div></main>
+<footer><div class="logo">SCENT<span>O</span>RA</div>Wersja demonstracyjna katalogu. Strona nie przyjmuje zamówień ani płatności.</footer>
+<div class="modal" id="modal"><div class="box"><button class="close" id="close">×</button><div class="kicker" id="mbrand"></div><h2 id="mname"></h2><p id="mdesc"></p><b>Wybierz pojemność</b><div class="sizes"><button class="active">2 ml</button><button>5 ml</button><button>10 ml</button></div><p style="font-size:12px">To demonstracja wyglądu produktu — nie można tu składać zamówień.</p></div></div>
+<script>
+const data=[["Dior","Sauvage","Świeży, wyrazisty charakter."],["Armani","Acqua di Giò","Świeża, morska kompozycja."],["Yves Saint Laurent","Y Eau de Parfum","Nowoczesny, aromatyczny zapach."],["Jean Paul Gaultier","Le Male","Charakterystyczna, ciepła kompozycja."],["Versace","Eros","Świeży i intensywny profil."],["Afnan","9PM","Słodszy, wieczorowy charakter."],["Valentino","Born in Roma","Nowoczesna kompozycja o wyrazistym stylu."],["Afnan","Turathi Blue","Świeży, cytrusowo-drzewny profil."]];
+const grid=document.getElementById("grid"),q=document.getElementById("q"),brand=document.getElementById("brand"),modal=document.getElementById("modal");
+function draw(){grid.innerHTML="";data.filter(x=>(!brand.value||x[0]===brand.value)&&x.join(" ").toLowerCase().includes(q.value.toLowerCase())).forEach(x=>{let a=document.createElement("article");a.className="item";a.innerHTML=`<div class="photo"><div class="bottle"></div></div><div class="brand">${x[0]}</div><div class="name">${x[1]}</div><div class="desc">Poznaj kompozycję</div>`;a.onclick=()=>{document.getElementById("mbrand").textContent=x[0];document.getElementById("mname").textContent=x[1];document.getElementById("mdesc").textContent=x[2];modal.classList.add("show")};grid.appendChild(a)})}
+q.oninput=draw;brand.onchange=draw;document.getElementById("close").onclick=()=>modal.classList.remove("show");modal.onclick=e=>{if(e.target===modal)modal.classList.remove("show")};document.querySelectorAll(".sizes button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".sizes button").forEach(x=>x.classList.remove("active"));b.classList.add("active")});draw();
+</script>
+</body></html>
