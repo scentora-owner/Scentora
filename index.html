@@ -7,18 +7,15 @@
 <title>SCENTORA — Odkryj swój zapach</title>
 <style>
 :root{--bg:#090909;--panel:#111;--panel2:#171717;--gold:#c7a66a;--muted:#a6a19a;--line:#292723;--white:#f5f2ec}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
 header{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#090909}
 .logo{font-size:23px;letter-spacing:6px;font-weight:600}.logo span{color:var(--gold)}
-nav{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#c7c1b7}
-nav a{color:inherit;text-decoration:none;margin-left:25px}
+nav{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#c7c1b7}nav a{color:inherit;text-decoration:none;margin-left:25px}
 .hero{min-height:390px;padding:75px 8%;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:35px;background:radial-gradient(ellipse at 75% 45%,#292116 0%,#11100e 32%,#090909 72%)}
 .kicker{font-size:10px;letter-spacing:4px;color:var(--gold);text-transform:uppercase}
 h1{font-family:Georgia,serif;font-size:clamp(42px,6vw,72px);font-weight:400;line-height:1.02;margin:20px 0}
-p{color:var(--muted);line-height:1.8;font-size:14px}
-.hero p{max-width:470px}
+p{color:var(--muted);line-height:1.8;font-size:14px}.hero p{max-width:470px}
 .hero-art{height:260px;display:flex;align-items:center;justify-content:center;gap:22px;position:relative}
 .hero-art:before{content:"";position:absolute;width:280px;height:220px;border-radius:50%;background:#c7a66a12;filter:blur(35px)}
 .bottle{width:78px;height:150px;border:1px solid #8e7854;border-radius:9px 9px 14px 14px;background:linear-gradient(90deg,#17130d,#3a3020 48%,#17130d);position:relative;box-shadow:0 18px 35px #000;z-index:1}
@@ -29,25 +26,21 @@ main{padding:65px 7% 85px;max-width:1400px;margin:auto}
 .heading{margin-bottom:28px}h2{font-family:Georgia,serif;font-size:36px;font-weight:400;margin:12px 0}
 .tools{display:flex;gap:12px;margin:28px 0 30px;flex-wrap:wrap}
 input,select{padding:14px 15px;border:1px solid var(--line);background:#111;color:var(--white);font-size:13px;border-radius:2px;outline:none}
-input:focus,select:focus{border-color:var(--gold)}
-input{flex:1;min-width:210px}select{min-width:190px}
+input:focus,select:focus{border-color:var(--gold)}input{flex:1;min-width:210px}select{min-width:190px}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:35px 20px}
 .item{cursor:pointer;min-width:0}
-.photo{height:245px;background:linear-gradient(145deg,#171717,#0d0d0d);border:1px solid #24211d;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
+.photo{height:245px;background:linear-gradient(145deg,#171717,#0d0d0d);border:1px solid #24211d;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:13px}
 .photo:after{content:"";position:absolute;inset:auto 10% 12px;height:1px;background:linear-gradient(90deg,transparent,#9a7a4c,transparent)}
-.photo .bottle{transform:scale(.88);transition:transform .3s}
-.item:hover .photo .bottle{transform:scale(.98)}
+.photo img{width:100%;height:100%;object-fit:contain;position:relative;z-index:1;transition:transform .3s;mix-blend-mode:normal}
+.item:hover .photo img{transform:scale(1.045)}
 .brand{font-size:10px;letter-spacing:2.5px;color:var(--gold);margin-top:17px;text-transform:uppercase}
-.name{font-family:Georgia,serif;font-size:19px;margin-top:8px}
-.desc{font-size:12px;color:#928d84;margin-top:7px}
+.name{font-family:Georgia,serif;font-size:19px;margin-top:8px}.desc{font-size:12px;color:#928d84;margin-top:7px}
 .note{margin-top:48px;padding:18px 20px;border:1px solid var(--line);color:#aaa;font-size:12px;line-height:1.7}
 footer{padding:35px 7%;background:#050505;border-top:1px solid var(--line);color:#8e887e;font-size:12px;line-height:1.8}
 .modal{display:none;position:fixed;inset:0;background:#000d;align-items:center;justify-content:center;padding:18px;z-index:5}
-.modal.show{display:flex}
-.modal-box{background:#121212;border:1px solid #4b3d29;max-width:570px;width:100%;padding:36px;position:relative;box-shadow:0 20px 70px #000}
+.modal.show{display:flex}.modal-box{background:#121212;border:1px solid #4b3d29;max-width:570px;width:100%;padding:36px;position:relative;box-shadow:0 20px 70px #000}
 .close{position:absolute;right:15px;top:10px;border:0;background:none;color:#eee;font-size:26px;cursor:pointer}
-.sizes{display:flex;gap:9px;margin:22px 0}
-.sizes button{background:#171717;color:#eee;border:1px solid #494239;padding:12px 19px;cursor:pointer}
+.sizes{display:flex;gap:9px;margin:22px 0}.sizes button{background:#171717;color:#eee;border:1px solid #494239;padding:12px 19px;cursor:pointer}
 .sizes button.active{background:var(--gold);color:#090909;border-color:var(--gold)}
 .small{font-size:11px;color:#8f897f}
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr;padding:55px 7%;gap:5px}.hero-art{height:200px}main{padding:48px 6% 65px}}
@@ -57,7 +50,7 @@ footer{padding:35px 7%;background:#050505;border-top:1px solid var(--line);color
 <body>
 <header>
   <div class="logo">SCENT<span>O</span>RA</div>
-  <nav><a href="#kolekcja">Kolekcja</a><a href="#om arce" onclick="document.getElementById('o-marce').scrollIntoView()">O marce</a></nav>
+  <nav><a href="#kolekcja">Kolekcja</a><a href="#o-marce">O marce</a></nav>
 </header>
 <section class="hero">
   <div>
@@ -76,7 +69,7 @@ footer{padding:35px 7%;background:#050505;border-top:1px solid var(--line);color
     </select>
   </div>
   <div class="grid" id="grid"></div>
-  <div class="note">Wersja demonstracyjna katalogu SCENTORA. Strona nie przyjmuje zamówień ani płatności. Przed uruchomieniem sprzedaży konieczne będzie przygotowanie odpowiedniej obsługi prawnej i organizacyjnej przez osobę dorosłą.</div>
+  <div class="note">Wersja demonstracyjna katalogu SCENTORA. Strona nie przyjmuje zamówień ani płatności. Przed uruchomieniem sprzedaży konieczne będzie przygotowanie odpowiedniej obsługi prawnej i organizacyjnej przez osobę dorosłą. Zdjęcia flakonów pochodzą ze stron producentów i sprzedawców; mogą przedstawiać wariant lub pojemność reprezentatywną dla danej linii.</div>
 </main>
 <footer id="o-marce">
   <div class="logo">SCENT<span>O</span>RA</div>
@@ -94,22 +87,22 @@ footer{padding:35px 7%;background:#050505;border-top:1px solid var(--line);color
 </div>
 <script>
 const data=[
-["Dior","Sauvage","Świeży, wyrazisty charakter."],
-["Armani","Acqua di Giò","Świeża, morska kompozycja."],
-["Yves Saint Laurent","Y Eau de Parfum","Nowoczesny, aromatyczny zapach."],
-["Jean Paul Gaultier","Le Male","Charakterystyczna, ciepła kompozycja."],
-["Versace","Eros","Świeży i intensywny profil."],
-["Afnan","9PM","Słodszy, wieczorowy charakter."],
-["Valentino","Born in Roma Donna","Kwiatowo-ambrowa kompozycja z waniliowym akcentem."],
-["Valentino","Born in Roma Uomo","Aromatyczno-drzewny zapach o nowoczesnym charakterze."],
-["Valentino","Born in Roma Donna Intense","Cieplejsza, intensywniejsza odsłona Born in Roma."],
-["Valentino","Born in Roma Uomo Intense","Głębsza, bardziej wyrazista wersja męskiej kompozycji."],
-["Prada","Paradoxe","Kwiatowo-ambrowy zapach z nowoczesnym charakterem."],
-["Yves Saint Laurent","Libre","Kwiatowa kompozycja z lawendą i kwiatem pomarańczy."],
-["Carolina Herrera","Good Girl","Kontrast białych kwiatów i ciepłych, słodszych nut."],
-["Rabanne","1 Million","Ciepły, przyprawowo-drzewny charakter."],
-["Lattafa","Khamrah","Słodka, korzenna kompozycja."],
-["Valentino","Born in Roma Donna Extradose","Intensywniejsza interpretacja linii Donna Born in Roma."]
+["Dior","Sauvage","Świeży, wyrazisty charakter.","https://image-optimizer-reg.production.sephora-asia.net/images/product_images/zoom_1_Product_209882-Dior-Sauvage-Eau-De-Parfum-200ml_ab47580b613eb4c255a08e0d39c078781c29b9ed_1555309411.png"],
+["Armani","Acqua di Giò","Świeża, morska kompozycja.","https://www.armanibeauty.es/dw/image/v2/AAQP_PRD/on/demandware.static/-/Sites-gac-master-catalog/default/dw197e601e/products/AP33101/New%202021/3614273428637_2021_ADG_Profondo_Lights_EDP_40ml_20210917.jpg"],
+["Yves Saint Laurent","Y Eau de Parfum","Nowoczesny, aromatyczny zapach.","https://media.ulta.com/i/ulta/2534072?w=600"],
+["Jean Paul Gaultier","Le Male","Charakterystyczna, ciepła kompozycja.","https://static.thcdn.com/images/large/original/productimg/1600/1600/10021723-6624606672048932.jpg"],
+["Versace","Eros","Świeży i intensywny profil.","https://beautyhouse.com/cdn/shop/files/01_4184d4c1-077a-47e9-9e9c-16ad205cd65a.png?v=1776705660&width=1600"],
+["Afnan","9PM","Słodszy, wieczorowy charakter.","https://bulldog.vn/uploads/sanpham/03-9pm-1000x-jpeg-20230827104142WA1HaqVHBJ.jpeg"],
+["Valentino","Born in Roma Donna","Kwiatowo-ambrowa kompozycja z waniliowym akcentem.","https://static.thcdn.com/productimg/original/12737209-1005335466443608.jpg"],
+["Valentino","Born in Roma Uomo","Aromatyczno-drzewny zapach o nowoczesnym charakterze.","https://www.estasiprofumerie.it/134397-large_default/valentino-born-in-roma-uomo.jpg"],
+["Valentino","Born in Roma Donna Intense","Cieplejsza, intensywniejsza odsłona Born in Roma.","https://www.edgars.co.za/cdn/shop/files/3614273790840BornInRomaDonnaEDP100ML2.jpg?v=1743757429&width=1800"],
+["Valentino","Born in Roma Uomo Intense","Głębsza, bardziej wyrazista wersja męskiej kompozycji.","https://www.gadgetsonline.co.nz/cdn/shop/files/02-valentino-uomo-born-in-roma-intense-50ml-clean-product.webp?v=1779438471&width=1254"],
+["Prada","Paradoxe","Kwiatowo-ambrowy zapach z nowoczesnym charakterem.","https://images-static.nykaa.com/media/catalog/product/b/4/b4a2395PRADA00000036_1.jpg"],
+["Yves Saint Laurent","Libre","Kwiatowa kompozycja z lawendą i kwiatem pomarańczy.","https://d1kvfoyrif6wzg.cloudfront.net/assets/images/655/60238/none_d779ff23c65722c370005d37dd9fc31d_d779ff2.JPEG"],
+["Carolina Herrera","Good Girl","Kontrast białych kwiatów i ciepłych, słodszych nut.","https://medias.carolinaherrera.com/cdn-cgi/image/width%3D800%2Cfit%3Dcontain%2Cquality%3D90%2Cformat%3Dauto/medias/sys_master/images/h9b/h79/10533531648030/10533531582494/10533531582494.jpg"],
+["Rabanne","1 Million","Ciepły, przyprawowo-drzewny charakter.","https://media.ulta.com/i/ulta/2276633?fmt=auto&h=1080&w=1080"],
+["Lattafa","Khamrah","Słodka, korzenna kompozycja.","https://sekretpiekna.pl/hpeciai/be70c2b690712da86ae4c2e733fb5add/pol_pl_Lattafa-Khamrah-100-ml-EDP-184755_4.webp"],
+["Valentino","Born in Roma Donna Extradose","Intensywniejsza interpretacja linii Donna Born in Roma.","https://mazzolari.com/cdn/shop/files/3614274350753_d52f7cf2-d6e6-481b-98b7-0e18fe2023f8.jpg?v=1740570241&width=1500"]
 ];
 const grid=document.getElementById("grid"),q=document.getElementById("q"),brand=document.getElementById("brand"),modal=document.getElementById("modal");
 function draw(){
@@ -117,7 +110,9 @@ function draw(){
  const matches=data.filter(x=>(!brand.value||x[0]===brand.value)&&x.join(" ").toLowerCase().includes(q.value.toLowerCase()));
  matches.forEach(x=>{
   const a=document.createElement("article");a.className="item";
-  a.innerHTML=`<div class="photo"><div class="bottle"></div></div><div class="brand">${x[0]}</div><div class="name">${x[1]}</div><div class="desc">Poznaj kompozycję</div>`;
+  a.innerHTML=`<div class="photo"><img src="${x[3]}" alt="${x[0]} ${x[1]}" loading="lazy" referrerpolicy="no-referrer"></div><div class="brand">${x[0]}</div><div class="name">${x[1]}</div><div class="desc">Poznaj kompozycję</div>`;
+  const img=a.querySelector("img");
+  img.onerror=()=>{img.remove();const fallback=document.createElement("div");fallback.className="bottle";fallback.setAttribute("aria-label","Ilustracja flakonu");a.querySelector(".photo").appendChild(fallback)};
   a.onclick=()=>{document.getElementById("mbrand").textContent=x[0];document.getElementById("mname").textContent=x[1];document.getElementById("mdesc").textContent=x[2];modal.classList.add("show")};
   grid.appendChild(a);
  });
