@@ -72,7 +72,7 @@ footer{padding:35px 7%;background:#050505;border-top:1px solid var(--line);color
   <div class="tools">
     <input id="q" type="search" placeholder="Szukaj perfum lub marki…" aria-label="Szukaj perfum lub marki">
     <select id="brand" aria-label="Filtruj według marki">
-      <option value="">Wszystkie marki</option><option>Dior</option><option>Armani</option><option>Yves Saint Laurent</option><option>Jean Paul Gaultier</option><option>Versace</option><option>Afnan</option><option>Valentino</option>
+      <option value="">Wszystkie marki</option><option>Dior</option><option>Armani</option><option>Yves Saint Laurent</option><option>Jean Paul Gaultier</option><option>Versace</option><option>Afnan</option><option>Valentino</option><option>Prada</option><option>Carolina Herrera</option><option>Rabanne</option><option>Lattafa</option>
     </select>
   </div>
   <div class="grid" id="grid"></div>
@@ -100,8 +100,16 @@ const data=[
 ["Jean Paul Gaultier","Le Male","Charakterystyczna, ciepła kompozycja."],
 ["Versace","Eros","Świeży i intensywny profil."],
 ["Afnan","9PM","Słodszy, wieczorowy charakter."],
-["Valentino","Born in Roma","Nowoczesna kompozycja o wyrazistym stylu."],
-["Afnan","Turathi Blue","Świeży, cytrusowo-drzewny profil."]
+["Valentino","Born in Roma Donna","Kwiatowo-ambrowa kompozycja z waniliowym akcentem."],
+["Valentino","Born in Roma Uomo","Aromatyczno-drzewny zapach o nowoczesnym charakterze."],
+["Valentino","Born in Roma Donna Intense","Cieplejsza, intensywniejsza odsłona Born in Roma."],
+["Valentino","Born in Roma Uomo Intense","Głębsza, bardziej wyrazista wersja męskiej kompozycji."],
+["Prada","Paradoxe","Kwiatowo-ambrowy zapach z nowoczesnym charakterem."],
+["Yves Saint Laurent","Libre","Kwiatowa kompozycja z lawendą i kwiatem pomarańczy."],
+["Carolina Herrera","Good Girl","Kontrast białych kwiatów i ciepłych, słodszych nut."],
+["Rabanne","1 Million","Ciepły, przyprawowo-drzewny charakter."],
+["Lattafa","Khamrah","Słodka, korzenna kompozycja."],
+["Valentino","Born in Roma Donna Extradose","Intensywniejsza interpretacja linii Donna Born in Roma."]
 ];
 const grid=document.getElementById("grid"),q=document.getElementById("q"),brand=document.getElementById("brand"),modal=document.getElementById("modal");
 function draw(){
