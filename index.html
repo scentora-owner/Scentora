@@ -12,16 +12,10 @@ body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetic
 header{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#090909}
 .logo{font-size:23px;letter-spacing:6px;font-weight:600}.logo span{color:var(--gold)}
 nav{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#c7c1b7}nav a{color:inherit;text-decoration:none;margin-left:25px}
-.hero{min-height:390px;padding:75px 8%;display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:35px;background:radial-gradient(ellipse at 75% 45%,#292116 0%,#11100e 32%,#090909 72%)}
+.hero{min-height:320px;padding:75px 8%;display:grid;grid-template-columns:1fr;align-items:center;gap:35px;background:radial-gradient(ellipse at 75% 45%,#292116 0%,#11100e 32%,#090909 72%)}
 .kicker{font-size:10px;letter-spacing:4px;color:var(--gold);text-transform:uppercase}
 h1{font-family:Georgia,serif;font-size:clamp(42px,6vw,72px);font-weight:400;line-height:1.02;margin:20px 0}
 p{color:var(--muted);line-height:1.8;font-size:14px}.hero p{max-width:470px}
-.hero-art{height:260px;display:flex;align-items:center;justify-content:center;gap:22px;position:relative}
-.hero-art:before{content:"";position:absolute;width:280px;height:220px;border-radius:50%;background:#c7a66a12;filter:blur(35px)}
-.bottle{width:78px;height:150px;border:1px solid #8e7854;border-radius:9px 9px 14px 14px;background:linear-gradient(90deg,#17130d,#3a3020 48%,#17130d);position:relative;box-shadow:0 18px 35px #000;z-index:1}
-.bottle:before{content:"";position:absolute;top:-23px;left:25px;width:27px;height:23px;background:linear-gradient(90deg,#6e5938,#c7a66a,#6e5938);border-radius:3px 3px 0 0}
-.bottle:after{content:"SCENTORA";position:absolute;top:69px;left:0;right:0;text-align:center;font-size:7px;letter-spacing:1.4px;color:#d7bd8c}
-.bottle:nth-child(2){transform:scale(1.2);background:linear-gradient(90deg,#171717,#343434 48%,#171717)}
 main{padding:65px 7% 85px;max-width:1400px;margin:auto}
 .heading{margin-bottom:28px}h2{font-family:Georgia,serif;font-size:36px;font-weight:400;margin:12px 0}
 .tools{display:flex;gap:12px;margin:28px 0 30px;flex-wrap:wrap}
@@ -33,6 +27,7 @@ input:focus,select:focus{border-color:var(--gold)}input{flex:1;min-width:210px}s
 .photo:after{content:"";position:absolute;inset:auto 10% 12px;height:1px;background:linear-gradient(90deg,transparent,#9a7a4c,transparent)}
 .photo img{width:100%;height:100%;object-fit:contain;position:relative;z-index:1;transition:transform .3s;mix-blend-mode:normal}
 .item:hover .photo img{transform:scale(1.045)}
+.photo-error{z-index:1;text-align:center;color:#8f897f;font-size:11px;letter-spacing:1px;line-height:1.6;padding:12px}
 .brand{font-size:10px;letter-spacing:2.5px;color:var(--gold);margin-top:17px;text-transform:uppercase}
 .name{font-family:Georgia,serif;font-size:19px;margin-top:8px}.desc{font-size:12px;color:#928d84;margin-top:7px}
 .note{margin-top:48px;padding:18px 20px;border:1px solid var(--line);color:#aaa;font-size:12px;line-height:1.7}
@@ -43,7 +38,7 @@ footer{padding:35px 7%;background:#050505;border-top:1px solid var(--line);color
 .sizes{display:flex;gap:9px;margin:22px 0}.sizes button{background:#171717;color:#eee;border:1px solid #494239;padding:12px 19px;cursor:pointer}
 .sizes button.active{background:var(--gold);color:#090909;border-color:var(--gold)}
 .small{font-size:11px;color:#8f897f}
-@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.hero{grid-template-columns:1fr;padding:55px 7%;gap:5px}.hero-art{height:200px}main{padding:48px 6% 65px}}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.hero{padding:55px 7%;gap:5px}main{padding:48px 6% 65px}}
 @media(max-width:430px){header{padding:0 5%;height:68px}.logo{font-size:19px;letter-spacing:4px}nav{font-size:9px}nav a{margin-left:10px}.photo{height:190px}.grid{gap:28px 12px}.name{font-size:17px}.modal-box{padding:30px 22px}}
 </style>
 </head>
@@ -58,7 +53,6 @@ footer{padding:35px 7%;background:#050505;border-top:1px solid var(--line);color
     <h1>Znajdź zapach,<br>który mówi o Tobie.</h1>
     <p>Odkrywaj wyjątkowe kompozycje i poznawaj świat perfum we własnym tempie. Wybierz zapach, który pasuje do Twojego stylu.</p>
   </div>
-  <div class="hero-art" aria-hidden="true"><div class="bottle"></div><div class="bottle"></div><div class="bottle"></div></div>
 </section>
 <main id="kolekcja">
   <div class="heading"><div class="kicker">SCENTORA selection</div><h2>Wybrane zapachy</h2><p>Przeglądaj kolekcję i znajdź kompozycję dla siebie.</p></div>
@@ -69,7 +63,7 @@ footer{padding:35px 7%;background:#050505;border-top:1px solid var(--line);color
     </select>
   </div>
   <div class="grid" id="grid"></div>
-  <div class="note">Wersja demonstracyjna katalogu SCENTORA. Strona nie przyjmuje zamówień ani płatności. Przed uruchomieniem sprzedaży konieczne będzie przygotowanie odpowiedniej obsługi prawnej i organizacyjnej przez osobę dorosłą. Zdjęcia flakonów pochodzą ze stron producentów i sprzedawców; mogą przedstawiać wariant lub pojemność reprezentatywną dla danej linii.</div>
+  <div class="note">Wersja demonstracyjna katalogu SCENTORA. Strona nie przyjmuje zamówień ani płatności. Przed uruchomieniem sprzedaży konieczne będzie przygotowanie odpowiedniej obsługi prawnej i organizacyjnej przez osobę dorosłą. Zdjęcia mogą przedstawiać wariant lub pojemność reprezentatywną dla danej linii.</div>
 </main>
 <footer id="o-marce">
   <div class="logo">SCENT<span>O</span>RA</div>
@@ -105,14 +99,15 @@ const data=[
 ["Valentino","Born in Roma Donna Extradose","Intensywniejsza interpretacja linii Donna Born in Roma.","https://mazzolari.com/cdn/shop/files/3614274350753_d52f7cf2-d6e6-481b-98b7-0e18fe2023f8.jpg?v=1740570241&width=1500"]
 ];
 const grid=document.getElementById("grid"),q=document.getElementById("q"),brand=document.getElementById("brand"),modal=document.getElementById("modal");
+function imageProxy(url){return "https://images.weserv.nl/?url="+encodeURIComponent(url)}
 function draw(){
  grid.innerHTML="";
  const matches=data.filter(x=>(!brand.value||x[0]===brand.value)&&x.join(" ").toLowerCase().includes(q.value.toLowerCase()));
- matches.forEach(x=>{
+ matches.forEach((x,index)=>{
   const a=document.createElement("article");a.className="item";
-  a.innerHTML=`<div class="photo"><img src="${x[3]}" alt="${x[0]} ${x[1]}" loading="lazy" referrerpolicy="no-referrer"></div><div class="brand">${x[0]}</div><div class="name">${x[1]}</div><div class="desc">Poznaj kompozycję</div>`;
+  a.innerHTML=`<div class="photo"><img src="${imageProxy(x[3])}" alt="${x[0]} ${x[1]}" loading="${index<4?"eager":"lazy"}"></div><div class="brand">${x[0]}</div><div class="name">${x[1]}</div><div class="desc">Poznaj kompozycję</div>`;
   const img=a.querySelector("img");
-  img.onerror=()=>{img.remove();const fallback=document.createElement("div");fallback.className="bottle";fallback.setAttribute("aria-label","Ilustracja flakonu");a.querySelector(".photo").appendChild(fallback)};
+  img.onerror=()=>{img.remove();const fallback=document.createElement("div");fallback.className="photo-error";fallback.textContent="ZDJĘCIE NIEDOSTĘPNE";a.querySelector(".photo").appendChild(fallback)};
   a.onclick=()=>{document.getElementById("mbrand").textContent=x[0];document.getElementById("mname").textContent=x[1];document.getElementById("mdesc").textContent=x[2];modal.classList.add("show")};
   grid.appendChild(a);
  });
