@@ -9,8 +9,8 @@
 :root{--bg:#090909;--panel:#111;--gold:#c7a66a;--muted:#a6a19a;--line:#292723;--white:#f5f2ec}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--white);font-family:Arial,Helvetica,sans-serif}
-header{height:76px;padding:0 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#090909}
-.logo{font-size:23px;letter-spacing:6px;font-weight:600}.logo span{color:var(--gold)}
+header{min-height:76px;padding:12px 7%;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:#090909;gap:15px}
+.logo{font-size:23px;letter-spacing:6px;font-weight:600;white-space:nowrap}.logo span{color:var(--gold)}
 nav{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#c7c1b7}nav a{color:inherit;text-decoration:none;margin-left:25px}
 .hero{min-height:320px;padding:75px 8%;display:grid;align-items:center;background:radial-gradient(ellipse at 75% 45%,#292116 0%,#11100e 32%,#090909 72%)}
 .kicker{font-size:10px;letter-spacing:4px;color:var(--gold);text-transform:uppercase}
@@ -19,8 +19,8 @@ p{color:var(--muted);line-height:1.8;font-size:14px}.hero p{max-width:470px}
 main{padding:65px 7% 85px;max-width:1400px;margin:auto}
 .heading{margin-bottom:28px}h2{font-family:Georgia,serif;font-size:36px;font-weight:400;margin:12px 0}
 .tools{display:flex;gap:12px;margin:28px 0 30px;flex-wrap:wrap}
-input,select{padding:14px 15px;border:1px solid var(--line);background:#111;color:var(--white);font-size:13px;border-radius:2px;outline:none}
-input:focus,select:focus{border-color:var(--gold)}input{flex:1;min-width:210px}select{min-width:190px}
+input,select,textarea{padding:14px 15px;border:1px solid var(--line);background:#111;color:var(--white);font-size:13px;border-radius:2px;outline:none;min-width:0}
+input:focus,select:focus,textarea:focus{border-color:var(--gold)}.tools input{flex:1;min-width:210px}.tools select{min-width:190px}
 .count{font-size:11px;color:var(--muted);letter-spacing:1px;margin:-12px 0 22px}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:35px 20px}
 .item{cursor:pointer;min-width:0}
@@ -34,13 +34,24 @@ input:focus,select:focus{border-color:var(--gold)}input{flex:1;min-width:210px}s
 .note{margin-top:48px;padding:18px 20px;border:1px solid var(--line);color:#aaa;font-size:12px;line-height:1.7}
 footer{padding:35px 7%;background:#050505;border-top:1px solid var(--line);color:#8e887e;font-size:12px;line-height:1.8}
 .modal{display:none;position:fixed;inset:0;background:#000d;align-items:center;justify-content:center;padding:18px;z-index:5}
-.modal.show{display:flex}.modal-box{background:#121212;border:1px solid #4b3d29;max-width:570px;width:100%;padding:36px;position:relative;box-shadow:0 20px 70px #000}
+.modal.show{display:flex}.modal-box{background:#121212;border:1px solid #4b3d29;max-width:570px;width:100%;padding:36px;position:relative;box-shadow:0 20px 70px #000;max-height:92vh;overflow:auto}
 .close{position:absolute;right:15px;top:10px;border:0;background:none;color:#eee;font-size:26px;cursor:pointer}
-.sizes{display:flex;gap:9px;margin:22px 0}.sizes button{background:#171717;color:#eee;border:1px solid #494239;padding:12px 19px;cursor:pointer}
-.sizes button.active{background:var(--gold);color:#090909;border-color:var(--gold)}
-.small{font-size:11px;color:#8f897f}
-@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.hero{padding:55px 7%}main{padding:48px 6% 65px}}
-@media(max-width:430px){header{padding:0 5%;height:68px}.logo{font-size:19px;letter-spacing:4px}nav{font-size:9px}nav a{margin-left:10px}.photo{height:190px}.grid{gap:28px 12px}.name{font-size:17px}.modal-box{padding:30px 22px}}
+.sizes{display:flex;gap:9px;margin:22px 0}.sizes button,.btn{background:#171717;color:#eee;border:1px solid #494239;padding:12px 16px;cursor:pointer}
+.sizes button.active,.btn.primary{background:var(--gold);color:#090909;border-color:var(--gold)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.small{font-size:11px;color:#8f897f}.price{color:var(--gold);font-size:20px;margin:15px 0}
+.admin{max-width:1400px;margin:0 auto 60px;padding:0 7%}
+.admin-toggle{border:1px solid #55462f;background:#111;color:var(--gold);padding:11px 15px;cursor:pointer;font-size:11px;letter-spacing:1px}
+.admin-panel{display:none;border:1px solid #55462f;background:#10100f;padding:22px;margin-top:15px}
+.admin-panel.show{display:block}.admin-panel h3{font-family:Georgia,serif;font-weight:400;font-size:25px;margin:0 0 18px}
+.admin-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.admin-form input{width:100%}.admin-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:13px}
+.admin-list{margin-top:25px;border-top:1px solid var(--line);padding-top:15px}
+.admin-row{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.admin-row button{background:#211817;color:#e8a39a;border:1px solid #58332e;padding:8px 10px;cursor:pointer}
+.status{font-size:12px;color:var(--gold);margin:10px 0;min-height:18px}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,1fr)}.hero{padding:55px 7%}main{padding:48px 6% 65px}.admin{padding:0 6%}.admin-form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:430px){header{padding:0 5%;height:68px}.logo{font-size:19px;letter-spacing:4px}nav{font-size:9px}nav a{margin-left:10px}.photo{height:190px}.grid{gap:28px 12px}.name{font-size:17px}.modal-box{padding:30px 22px}.admin-form{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -50,12 +61,45 @@ footer{padding:35px 7%;background:#050505;border-top:1px solid var(--line);color
 <div class="heading"><div class="kicker">SCENTORA selection</div><h2>Wybrane zapachy</h2><p>Przeglądaj kolekcję i znajdź kompozycję dla siebie.</p></div>
 <div class="tools"><input id="q" type="search" placeholder="Szukaj perfum lub marki…" aria-label="Szukaj perfum lub marki"><select id="brand" aria-label="Filtruj według marki"><option value="">Wszystkie marki</option></select></div>
 <div class="count" id="count"></div><div class="grid" id="grid"></div>
-<div class="note">Wersja demonstracyjna katalogu SCENTORA. Strona nie przyjmuje zamówień ani płatności. Przed uruchomieniem sprzedaży konieczne będzie przygotowanie odpowiedniej obsługi prawnej i organizacyjnej przez osobę dorosłą. Zdjęcia mają charakter poglądowy i mogą przedstawiać różne warianty lub pojemności danej linii.</div>
+<div class="note">Katalog SCENTORA. Ceny i dostępność mogą się zmieniać. Zdjęcia mają charakter poglądowy i mogą przedstawiać różne warianty lub pojemności danej linii.</div>
 </main>
-<footer id="o-marce"><div class="logo">SCENT<span>O</span>RA</div><p>SCENTORA — odkrywaj zapachy po swojemu.</p><div>© SCENTORA. Katalog demonstracyjny — bez możliwości składania zamówień.</div></footer>
-<div class="modal" id="modal"><div class="modal-box"><button class="close" id="close" aria-label="Zamknij">×</button><div class="kicker" id="mbrand"></div><h2 id="mname"></h2><p id="mdesc"></p><b>Podgląd pojemności</b><div class="sizes"><button class="active">2 ml</button><button>5 ml</button><button>10 ml</button></div><p class="small">To wyłącznie demonstracja wyglądu produktu. Nie można tu składać zamówień ani dokonywać płatności.</p></div></div>
+<section class="admin">
+<button class="admin-toggle" id="adminToggle">PANEL ADMINISTRATORA</button>
+<div class="admin-panel" id="adminPanel">
+<h3>Panel administratora</h3>
+<div id="loginArea">
+<p>Zaloguj się na konto administratora SCENTORA.</p>
+<div class="admin-form"><input id="adminEmail" type="email" placeholder="E-mail administratora" autocomplete="username"><input id="adminPassword" type="password" placeholder="Hasło" autocomplete="current-password"></div>
+<div class="admin-actions"><button class="btn primary" id="loginBtn">Zaloguj</button></div>
+</div>
+<div id="manageArea" hidden>
+<p id="signedAs"></p>
+<h3 id="formTitle">Dodaj perfumy</h3>
+<div class="admin-form">
+<input id="pBrand" placeholder="Marka" aria-label="Marka">
+<input id="pName" placeholder="Nazwa perfum" aria-label="Nazwa perfum">
+<input id="pImage" placeholder="Adres URL zdjęcia" aria-label="Adres URL zdjęcia">
+<input id="pDesc" placeholder="Opis zapachu" aria-label="Opis zapachu">
+<input id="p2" type="number" min="0" step="0.01" placeholder="Cena 2 ml (zł)">
+<input id="p5" type="number" min="0" step="0.01" placeholder="Cena 5 ml (zł)">
+<input id="p10" type="number" min="0" step="0.01" placeholder="Cena 10 ml (zł)">
+</div>
+<div class="admin-actions"><button class="btn primary" id="saveProduct">Zapisz perfumy</button><button class="btn" id="cancelEdit">Wyczyść formularz</button><button class="btn" id="logoutBtn">Wyloguj</button></div>
+<div class="status" id="adminStatus" role="status"></div>
+<div class="admin-list"><b>Produkty w bazie</b><div id="adminProducts"></div></div>
+</div>
+<div class="status" id="connectionStatus" role="status">Łączenie z katalogiem…</div>
+</div>
+</section>
+<footer id="o-marce"><div class="logo">SCENT<span>O</span>RA</div><p>SCENTORA — odkrywaj zapachy po swojemu.</p><div>© SCENTORA.</div></footer>
+<div class="modal" id="modal"><div class="modal-box"><button class="close" id="close" aria-label="Zamknij">×</button><div class="kicker" id="mbrand"></div><h2 id="mname"></h2><p id="mdesc"></p><b>Wybierz pojemność</b><div class="sizes"><button data-size="2" class="active">2 ml</button><button data-size="5">5 ml</button><button data-size="10">10 ml</button></div><div class="price" id="mprice"></div><p class="small">Informacja o cenie ma charakter katalogowy. Strona nie obsługuje zamówień ani płatności.</p></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-const data=[
+const SUPABASE_URL="https://emqrohagamwzeszdfnmt.supabase.co";
+const SUPABASE_ANON_KEY="sb_publishable_ucf2t4XIugCoVgeUf4-Xng_N7NQ3XCG";
+const supabaseClient=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+
+const initialData=[
 ["Dior","Sauvage","Świeży, wyrazisty charakter.","https://image-optimizer-reg.production.sephora-asia.net/images/product_images/zoom_1_Product_209882-Dior-Sauvage-Eau-De-Parfum-200ml_ab47580b613eb4c255a08e0d39c078781c29b9ed_1555309411.png"],
 ["Armani","Acqua di Giò","Świeża, morska kompozycja.","https://www.armanibeauty.es/dw/image/v2/AAQP_PRD/on/demandware.static/-/Sites-gac-master-catalog/default/dw197e601e/products/AP33101/New%202021/3614273428637_2021_ADG_Profondo_Lights_EDP_40ml_20210917.jpg"],
 ["Yves Saint Laurent","Y Eau de Parfum","Nowoczesny, aromatyczny zapach.","https://media.ulta.com/i/ulta/2534072?w=600"],
@@ -80,7 +124,7 @@ const data=[
 ["Chanel","Coco Mademoiselle","Elegancka, cytrusowo-kwiatowa kompozycja.","https://www.beautyjulia.com/fr/269180-large_default/coco-mademoiselle-edp-vapo200ml.jpg"],
 ["Tom Ford","Oud Wood","Drzewny zapach z nutami oudu i ciepłego bursztynu.","https://www.tomfordbeauty.com/cdn/shop/files/tf_sku_T1XF01_2000x2000_0_713254c5-8b2e-44d2-a1e3-d58c4039ce0a.png?v=1797611151&width=2000"],
 ["Tom Ford","Black Orchid","Głęboka, kwiatowo-orientalna kompozycja.","https://media.ulta.com/i/ulta/2553877?fmt=auto&h=600&w=600"],
-["Hugo Boss","BOSS Bottled","Klasyczny, ciepły zapach z owocowo-drzewnym charakterem.","https://media.douglas.de/medias/yXeyGE258392-3-dgl-DE.jpg?context=bWFzdGVyfGltYWdlc3wyOTI4Mjd8aW1hZ2UvanBlZ3xhR0UwTDJnek55ODJPRGsyT1RBeE16RTRNalE1TkM5NVdHVjVSMFV5TlRnek9USmZNMTlrWjJ3dFJFVXVhbkJufDYzZmViZDllOTc0MDBiMTIyMTEzZmRkYThkZTNhMGUzNmQwMWRhNWRlYjFiZmVhYzNiMDdlYTcxZDBhZGZlMmI&grid=true"],
+["Hugo Boss","BOSS Bottled","Klasyczny, ciepły zapach z owocowo-drzewnym charakterem.","https://media.douglas.de/medias/yXeyGE258392-3-dgl-DE.jpg?context=bWFzdGVyfGltYWdlc3wyOTI4Mjd8aW1hZ2UvanBlZ3xhR0UwTDJnek55ODJPRGsyT1RBeE16RTRNalE1TkM5NVdHVjVSMFV5TlRnek9USmZNaTlrWjJ3dFJFVXVhbkJufDYzZmViZDllOTc0MDBiMTIyMTEzZmRkYThkZTNhMGUzNmQwMWRhNWRlYjFiZmVhYzNiMDdlYTcxZDBhZGZlMmI&grid=true"],
 ["Hugo Boss","The Scent","Ciepła, elegancka kompozycja z aromatycznym charakterem.","https://static3.sabinacdn.com/5358-thickbox_default/the-scent.jpg"],
 ["Burberry","Her Eau de Parfum","Owocowo-kwiatowy zapach z miękką, piżmową bazą.","https://www.elyswimbledon.co.uk/cdn/shop/files/burberry-fragrance-100ml-burberry-her-eau-de-parfum-100ml-31297223491669_1024x.jpg?v=1711121914"],
 ["Givenchy","Gentleman Reserve Privée","Drzewno-ambrowa kompozycja o eleganckim charakterze.","https://theparfums.com/cdn/shop/files/product-bottles-GIVENCHY-RESERVE_PRIVEE_0b5d4b40-d90e-4cf9-ac4d-f4c835788a79.png?v=1762201766&width=1946"],
@@ -90,28 +134,115 @@ const data=[
 ["Mugler","Alien Eau de Parfum","Kwiatowo-drzewny zapach w charakterystycznym flakonie.","https://media.ulta.com/i/ulta/2216797?w=800"],
 ["Montblanc","Explorer","Drzewno-aromatyczna kompozycja z akcentem skóry.","https://pa.attenza.net/cdn/shop/files/PMTBMB017A01.jpg?v=1768511856"]
 ];
-const grid=document.getElementById("grid"),q=document.getElementById("q"),brand=document.getElementById("brand"),modal=document.getElementById("modal");
-const brands=[...new Set(data.map(x=>x[0]))].sort((a,b)=>a.localeCompare(b,"pl"));
-brands.forEach(name=>{const option=document.createElement("option");option.value=name;option.textContent=name;brand.appendChild(option)});
+
+let products=initialData.map((x,i)=>({id:"local-"+i,brand:x[0],name:x[1],description:x[2],image_url:x[3],price_2ml:null,price_5ml:null,price_10ml:null,active:true,sort_order:i}));
+let editingId=null, isAdmin=false;
+const $=id=>document.getElementById(id);
+const grid=$("grid"),q=$("q"),brand=$("brand"),modal=$("modal");
+const money=v=>v===null||v===undefined||v===""?"Cena nieustalona":Number(v).toFixed(2).replace(".",",")+" zł";
+function refreshBrands(){
+ const selected=brand.value;
+ const names=[...new Set(products.map(p=>p.brand))].sort((a,b)=>a.localeCompare(b,"pl"));
+ brand.innerHTML='<option value="">Wszystkie marki</option>'+names.map(n=>`<option value="${escapeHtml(n)}">${escapeHtml(n)}</option>`).join("");
+ brand.value=names.includes(selected)?selected:"";
+}
+function escapeHtml(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
 function draw(){
- grid.innerHTML="";
- const matches=data.filter(x=>(!brand.value||x[0]===brand.value)&&x.join(" ").toLowerCase().includes(q.value.toLowerCase()));
- document.getElementById("count").textContent=`Wyświetlono ${matches.length} z ${data.length} zapachów • ${brands.length} marek`;
+ refreshBrands();grid.innerHTML="";
+ const matches=products.filter(x=>x.active!==false&&(!brand.value||x.brand===brand.value)&&`${x.brand} ${x.name} ${x.description||""}`.toLowerCase().includes(q.value.toLowerCase()));
+ $("count").textContent=`Wyświetlono ${matches.length} z ${products.filter(x=>x.active!==false).length} zapachów • ${new Set(products.map(x=>x.brand)).size} marek`;
  matches.forEach((x,index)=>{
   const a=document.createElement("article");a.className="item";
-  a.innerHTML=`<div class="photo"><img src="${x[3]}" alt="${x[0]} ${x[1]}" loading="${index<4?"eager":"lazy"}"></div><div class="brand">${x[0]}</div><div class="name">${x[1]}</div><div class="desc">Poznaj kompozycję</div>`;
-  const img=a.querySelector("img");
-  img.onerror=()=>{img.remove();const fallback=document.createElement("div");fallback.className="photo-error";fallback.textContent="ZDJĘCIE NIEDOSTĘPNE";a.querySelector(".photo").appendChild(fallback)};
-  a.onclick=()=>{document.getElementById("mbrand").textContent=x[0];document.getElementById("mname").textContent=x[1];document.getElementById("mdesc").textContent=x[2];modal.classList.add("show")};
-  grid.appendChild(a);
+  a.innerHTML=`<div class="photo">${x.image_url?`<img src="${escapeHtml(x.image_url)}" alt="${escapeHtml(x.brand+" "+x.name)}" loading="${index<4?"eager":"lazy"}">`:'<div class="photo-error">BRAK ZDJĘCIA</div>'}</div><div class="brand">${escapeHtml(x.brand)}</div><div class="name">${escapeHtml(x.name)}</div><div class="desc">Poznaj kompozycję</div>`;
+  const img=a.querySelector("img");if(img)img.onerror=()=>{img.remove();const f=document.createElement("div");f.className="photo-error";f.textContent="ZDJĘCIE NIEDOSTĘPNE";a.querySelector(".photo").appendChild(f)};
+  a.onclick=()=>openProduct(x);grid.appendChild(a);
  });
- if(!matches.length)grid.innerHTML='<p>Nie znaleziono zapachów. Spróbuj zmienić wyszukiwanie.</p>';
+ if(!matches.length)grid.innerHTML="<p>Nie znaleziono zapachów. Spróbuj zmienić wyszukiwanie.</p>";
 }
+let currentProduct=null;
+function openProduct(p){currentProduct=p;$("mbrand").textContent=p.brand;$("mname").textContent=p.name;$("mdesc").textContent=p.description||"";document.querySelectorAll(".sizes button").forEach(b=>b.classList.toggle("active",b.dataset.size==="2"));updatePrice(2);modal.classList.add("show")}
+function updatePrice(size){if(!currentProduct)return;const v=currentProduct["price_"+size+"ml"];$("mprice").textContent=money(v)+" / "+size+" ml"}
+document.querySelectorAll(".sizes button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".sizes button").forEach(x=>x.classList.remove("active"));b.classList.add("active");updatePrice(b.dataset.size)});
 q.oninput=draw;brand.onchange=draw;
-document.getElementById("close").onclick=()=>modal.classList.remove("show");
-modal.onclick=e=>{if(e.target===modal)modal.classList.remove("show")};
-document.querySelectorAll(".sizes button").forEach(b=>b.onclick=()=>{document.querySelectorAll(".sizes button").forEach(x=>x.classList.remove("active"));b.classList.add("active")});
-draw();
+$("close").onclick=()=>modal.classList.remove("show");modal.onclick=e=>{if(e.target===modal)modal.classList.remove("show")};
+$("adminToggle").onclick=()=>$("adminPanel").classList.toggle("show");
+function setStatus(msg){$("adminStatus").textContent=msg}
+function setConnection(msg){$("connectionStatus").textContent=msg}
+async function loadProducts(){
+ try{
+  const {data,error}=await supabaseClient.from("products").select("*").eq("active",true).order("sort_order",{ascending:true}).order("id",{ascending:true});
+  if(error)throw error;
+  if(data&&data.length){products=data;setConnection("Połączono z bazą SCENTORA.");}
+  else setConnection("Baza jest połączona, ale nie ma jeszcze produktów. Wyświetlam katalog startowy.");
+ }catch(e){console.error(e);setConnection("Nie udało się pobrać produktów z bazy. Wyświetlam katalog startowy.");}
+ draw();
+}
+async function checkSession(){
+ const {data:{session}}=await supabaseClient.auth.getSession();
+ if(session)await verifyAdmin(session.user);
+}
+async function verifyAdmin(user){
+ const {data,error}=await supabaseClient.from("admin_users").select("user_id").eq("user_id",user.id).maybeSingle();
+ if(error||!data){isAdmin=false;$("loginArea").hidden=false;$("manageArea").hidden=true;setConnection("Konto jest zalogowane, ale nie ma uprawnień administratora.");return false;}
+ isAdmin=true;$("loginArea").hidden=true;$("manageArea").hidden=false;$("signedAs").textContent="Zalogowano jako: "+user.email;
+ await loadAdminProducts();return true;
+}
+$("loginBtn").onclick=async()=>{
+ const email=$("adminEmail").value.trim(),password=$("adminPassword").value;
+ if(!email||!password){setConnection("Wpisz e-mail i hasło.");return;}
+ $("loginBtn").disabled=true;
+ const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+ $("loginBtn").disabled=false;
+ if(error){setConnection("Logowanie nieudane: "+error.message);return;}
+ const ok=await verifyAdmin(data.user);
+ if(ok)setConnection("Zalogowano do panelu administratora.");
+};
+$("logoutBtn").onclick=async()=>{await supabaseClient.auth.signOut();isAdmin=false;$("loginArea").hidden=false;$("manageArea").hidden=true;setConnection("Wylogowano.");};
+function clearForm(){editingId=null;$("formTitle").textContent="Dodaj perfumy";["pBrand","pName","pImage","pDesc","p2","p5","p10"].forEach(id=>$(id).value="");$("saveProduct").textContent="Zapisz perfumy";}
+$("cancelEdit").onclick=clearForm;
+async function loadAdminProducts(){
+ const {data,error}=await supabaseClient.from("products").select("*").order("sort_order",{ascending:true}).order("id",{ascending:true});
+ if(error){setStatus("Błąd pobierania produktów: "+error.message);return;}
+ const host=$("adminProducts");host.innerHTML="";
+ (data||[]).forEach(p=>{
+  const row=document.createElement("div");row.className="admin-row";
+  const label=document.createElement("span");label.textContent=`${p.brand} — ${p.name} | 2 ml: ${money(p.price_2ml)} | 5 ml: ${money(p.price_5ml)} | 10 ml: ${money(p.price_10ml)}`;
+  const actions=document.createElement("span");
+  const edit=document.createElement("button");edit.textContent="Edytuj";edit.style.marginRight="7px";edit.style.background="#242015";edit.style.color="var(--gold)";edit.style.borderColor="#55462f";edit.onclick=()=>editProduct(p);
+  const del=document.createElement("button");del.textContent="Usuń";del.onclick=()=>deleteProduct(p);
+  actions.append(edit,del);row.append(label,actions);host.appendChild(row);
+ });
+ if(!(data||[]).length)host.textContent="Brak produktów zapisanych w bazie.";
+}
+function editProduct(p){
+ editingId=p.id;$("formTitle").textContent="Edytuj perfumy";
+ $("pBrand").value=p.brand||"";$("pName").value=p.name||"";$("pImage").value=p.image_url||"";$("pDesc").value=p.description||"";
+ $("p2").value=p.price_2ml??"";$("p5").value=p.price_5ml??"";$("p10").value=p.price_10ml??"";
+ $("saveProduct").textContent="Zapisz zmiany";window.scrollTo({top:$("adminPanel").offsetTop,behavior:"smooth"});
+}
+$("saveProduct").onclick=async()=>{
+ if(!isAdmin)return setStatus("Najpierw zaloguj się jako administrator.");
+ const b=$("pBrand").value.trim(),n=$("pName").value.trim();
+ if(!b||!n)return setStatus("Wpisz markę i nazwę perfum.");
+ const price=id=>$(id).value.trim()===""?null:Number($(id).value);
+ const values=[price("p2"),price("p5"),price("p10")];
+ if(values.some(v=>v!==null&&(!Number.isFinite(v)||v<0)))return setStatus("Ceny muszą być poprawnymi liczbami nieujemnymi.");
+ const payload={brand:b,name:n,image_url:$("pImage").value.trim()||null,description:$("pDesc").value.trim()||"",price_2ml:values[0],price_5ml:values[1],price_10ml:values[2],active:true};
+ $("saveProduct").disabled=true;
+ let result;
+ if(editingId!==null)result=await supabaseClient.from("products").update(payload).eq("id",editingId);
+ else result=await supabaseClient.from("products").insert(payload);
+ $("saveProduct").disabled=false;
+ if(result.error){setStatus("Nie udało się zapisać: "+result.error.message);return;}
+ setStatus("Zapisano produkt w bazie.");clearForm();await loadAdminProducts();await loadProducts();
+};
+async function deleteProduct(p){
+ if(!isAdmin||!confirm(`Czy na pewno usunąć ${p.brand} — ${p.name}?`))return;
+ const {error}=await supabaseClient.from("products").delete().eq("id",p.id);
+ if(error){setStatus("Nie udało się usunąć: "+error.message);return;}
+ setStatus("Produkt usunięty.");await loadAdminProducts();await loadProducts();
+}
+(async()=>{await loadProducts();await checkSession();})();
 </script>
 </body>
 </html>
